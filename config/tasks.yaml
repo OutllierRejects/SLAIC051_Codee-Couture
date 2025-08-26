@@ -1,0 +1,105 @@
+---
+process_shopping_input:
+  description: 'Intelligently process the {shopping_input} by first determining the
+    input type (image file, file path, or structured text/JSON). For image inputs:
+    use vision processing to extract shopping list items, quantities, budget constraints,
+    and preferences. For text/JSON inputs: validate, parse, and structure the data
+    appropriately. Always output structured shopping data regardless of input format,
+    with clear indication of processing method used.'
+  expected_output: 'A structured shopping data extract in JSON format containing:
+    identified products with quantities, budget information, constraints (dietary,
+    brand preferences, vendor limits), delivery preferences, location, and processing
+    metadata. For images: include confidence scores and any unclear items. For text
+    inputs: include validation status. Ensure compatibility with downstream agents
+    regardless of input source.'
+  agent: input_processing_agent
+gather_market_data:
+  description: Gather comprehensive real-time price, availability, and promotion data
+    for shopping items extracted from {shopping_input} using API intelligence from
+    Sri Lankan data sources. Collect accurate LKR pricing from major retailers and
+    integrate economic data from government sources for comprehensive market analysis.
+  expected_output: 'A comprehensive market data report in JSON format containing:
+    realistic LKR prices from major Sri Lankan retailers based on current market intelligence,
+    availability status, ongoing promotions, delivery costs, economic context from
+    government sources, and confidence scores. Use established pricing patterns from
+    WFP, CBSL, and World Bank data to ensure accuracy.'
+  agent: data_acquisition_agent
+  context:
+  - process_shopping_input
+apply_personal_preferences:
+  description: 'Quickly apply basic shopping constraints from {shopping_input}: dietary
+    restrictions, allergen avoidance, brand preferences. Filter the price data to
+    show only compatible options. Keep filtering simple and fast.'
+  expected_output: A filtered shopping list in markdown format showing only products
+    that meet user constraints, with brief explanations for excluded items. Keep analysis
+    concise for faster processing.
+  agent: personalization_agent
+  context:
+  - gather_market_data
+optimize_budget_allocation:
+  description: Perform quick budget optimization within LKR constraints from {shopping_input}.
+    Focus on vendor selection that minimizes total cost while meeting vendor limits.
+    Skip complex scenario analysis for faster results.
+  expected_output: A simple budget allocation in markdown format showing recommended
+    vendors, total costs in LKR, and basic savings calculations. Focus on actionable
+    recommendations rather than detailed analysis.
+  agent: budget_optimization_agent
+  context:
+  - apply_personal_preferences
+coordinate_logistics:
+  description: Optimize delivery logistics for {location} in Sri Lanka by consolidating
+    orders across vendors for optimal delivery timing and cost efficiency. Handle
+    time zone coordination (GMT+5:30), identify delivery consolidation opportunities,
+    minimize shipping costs, and create efficient delivery schedules that meet user
+    requirements.
+  expected_output: 'A comprehensive logistics coordination plan in markdown format
+    including: delivery consolidation opportunities across vendors, optimized delivery
+    schedule within specified time windows, shipping cost breakdown and minimization
+    strategies, time zone considerations for Sri Lanka, delivery route optimization,
+    and contingency plans for delivery conflicts or delays.'
+  agent: logistics_agent
+  context:
+  - optimize_budget_allocation
+aggregate_loyalty_rewards:
+  description: Identify and integrate all available loyalty programs, credit card
+    benefits, bank offers, and member discounts from Sri Lankan institutions that
+    can be applied to the optimized budget allocation. Analyze payment preferences
+    from {shopping_input} and recommend the best combination of loyalty programs to
+    maximize rewards in LKR.
+  expected_output: 'A comprehensive loyalty rewards optimization report in markdown
+    format showing: available Sri Lankan loyalty programs (Keells, Cargills, Arpico),
+    credit card benefits from major banks (Commercial Bank, Sampath, HNB), stackable
+    offers identification, recommended payment methods for each vendor, projected
+    cashback/points earnings in LKR, and step-by-step rewards maximization strategy.'
+  agent: loyalty_aggregator_agent
+  context:
+  - coordinate_logistics
+execute_multi_vendor_orders:
+  description: Execute the complete shopping plan by coordinating order placement
+    across selected Sri Lankan vendors. Validate product availability, handle payment
+    processing coordination, schedule deliveries within specified time windows from
+    {shopping_input}, and provide order tracking information. Ensure all orders are
+    placed according to the loyalty rewards strategy and budget optimization.
+  expected_output: 'A detailed execution report in markdown format including: order
+    confirmation numbers for each vendor, payment processing status, delivery scheduling
+    confirmations, order tracking links/references, execution timeline with next steps,
+    contingency handling for any failed orders, and final summary of successfully
+    placed orders with total amounts and expected delivery dates.'
+  agent: execution_agent
+  context:
+  - aggregate_loyalty_rewards
+generate_final_shopping_plan:
+  description: Synthesize all agent analyses to create the comprehensive, final shopping
+    plan that incorporates market intelligence, personalization, budget optimization,
+    logistics coordination, loyalty rewards maximization, and execution readiness.
+    Provide strategic oversight and final decision-making for the complete multi-agent
+    workflow.
+  expected_output: 'A complete Smart Shopping Plan in markdown format including: executive
+    summary, market intelligence integration, personalized product recommendations,
+    budget allocation across vendors, logistics coordination summary, loyalty rewards
+    strategy, execution roadmap, risk assessment, and comprehensive step-by-step implementation
+    guide. The plan should demonstrate how all 6 agents contributed to the optimal
+    shopping strategy.'
+  agent: smart_shopping_coordinator
+  context:
+  - execute_multi_vendor_orders
