@@ -1,0 +1,6 @@
+{
+  "name": "Sanila",
+  "budget": 5000,
+  "restricted": ["soda"],
+  "loyalty": true
+}

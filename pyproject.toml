@@ -1,0 +1,10 @@
+[project]
+name = "smart-shopping-assistant"
+version = "0.1.0"
+description = "Agentic AI Smart Shopping Assistant (Sri Lanka)"
+authors = [{name = "Your Name", email = "you@example.com"}]
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+addopts = "-q"
