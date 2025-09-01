@@ -1,0 +1,12 @@
+[project]
+name = "crewai-shopping-assistant"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "crewai[tools]>=0.141.0",
+    "firecrawl-py>=4.2.0",
+    "google-generativeai>=0.8.5",
+    "python-dotenv>=1.1.1",
+]
