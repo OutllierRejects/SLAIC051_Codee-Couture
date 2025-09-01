@@ -1,0 +1,10 @@
+crewai
+crewai-tools>=0.65.0 
+httpx
+beautifulsoup4
+langchain
+faiss-cpu
+python-dotenv
+langchain_openai
+# Optional: for type hints and dataclasses on Python <3.7
+dataclasses; python_version < '3.7'

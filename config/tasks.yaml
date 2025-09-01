@@ -1,0 +1,66 @@
+# config/tasks.yaml
+# Task definitions: id, description, expected_outputs, assigned_agent_id, allowed_tools
+tasks:
+  - id: collect_market_and_offers
+    title: "Collect Market Context & Vendor Offers"
+    description: >
+      Gather macro market context (WFP, CBSL, SL Open Data) AND per-item vendor offers.
+      Use APIs if available; otherwise use scraping (respect robots.txt).
+    expected_outputs:
+      - market_context: json
+      - offers: list[offer]
+    agent: data_acquisition
+    tools:
+      - api_clients
+      - web_scraper
+      - vector_store_upsert
+
+  - id: optimize_basket
+    title: "Optimize Basket Allocation"
+    description: >
+      Given items and offers, allocate items to vendors to minimize cost while respecting budget and preferences.
+    expected_outputs:
+      - plan: json (lines, total, unfilled)
+    agent: budget_optimization
+    tools:
+      - optimizer_tool
+
+  - id: personalize_plan
+    title: "Personalize"
+    description: >
+      Annotate the plan with preference scores, dietary suitability, and brand matches.
+    expected_outputs:
+      - plan: json (with personalization fields)
+    agent: personalization
+    tools:
+      - personalization_tool
+
+  - id: compute_logistics
+    title: "Compute Logistics"
+    description: >
+      Estimate ETAs, fees, and consolidation plan per vendor.
+    expected_outputs:
+      - plan: json (with logistics)
+    agent: logistics
+    tools:
+      - logistics_tool
+
+  - id: apply_loyalty
+    title: "Apply Loyalty Offers"
+    description: >
+      Apply loyalty points and bank offers to reduce final cost and annotate savings.
+    expected_outputs:
+      - final_plan: json
+    agent: loyalty
+    tools:
+      - loyalty_tool
+
+  - id: place_orders
+    title: "Place Orders (Execution)"
+    description: >
+      Place orders for the final plan after user confirmation. Return order references.
+    expected_outputs:
+      - order_response: json
+    agent: execution
+    tools:
+      - execution_tool

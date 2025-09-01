@@ -1,0 +1,6 @@
+pyproject.toml
+crewai_shopping.egg-info/PKG-INFO
+crewai_shopping.egg-info/SOURCES.txt
+crewai_shopping.egg-info/dependency_links.txt
+crewai_shopping.egg-info/requires.txt
+crewai_shopping.egg-info/top_level.txt
