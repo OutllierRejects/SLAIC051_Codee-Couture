@@ -1,29 +1,27 @@
-from fastapi import APIRouter, UploadFile, File
-import os
-import shutil
+from fastapi import APIRouter
+from typing import List, Dict, Any
 import asyncio
+from fastapi import UploadFile, File
 
+from app.models.shopping_models import TextRequest, PlanRequest
 from crew import process_user_input, run_execution
-from app.models.shopping_models import UserInput, ItemInput
 
-router = APIRouter(prefix="/shopping", tags=["shopping"])
+router = APIRouter(prefix="/chat", tags=["Shopping Assistant"])
 
-@router.post("/process")
-async def process_input(user_input: UserInput):
-    items = [{"name": i.name, "quantity": i.quantity, "unit": i.unit} for i in user_input.items] if user_input.items else None
-    result = await process_user_input(text=user_input.text, item_list=items)
-    return {"status": "success", "data": result}
-
-@router.post("/process-image")
-async def process_image(file: UploadFile = File(...)):
-    file_location = f"uploads/{file.filename}"
-    os.makedirs("uploads", exist_ok=True)
-    with open(file_location, "wb") as f:
-        shutil.copyfileobj(file.file, f)
-    result = await process_user_input(image_path=file_location)
-    return {"status": "success", "data": result}
+@router.post("/text")
+async def chat_text(req: TextRequest):
+    """Handle user text input and generate shopping plan."""
+    result = await process_user_input(text=req.text)
+    return result
 
 @router.post("/execute")
-async def execute_order(plan: dict):
-    result = await run_execution(plan.get("plan", []))
-    return {"status": "success", "data": result}
+async def execute_order(req: PlanRequest):
+    """Execute order plan returned from /text."""
+    result = await run_execution(req.plan)
+    return result
+
+
+@router.post("/image")
+async def chat_image(file: UploadFile = File(...)):
+    result = await process_user_input(image_path=file.filename)
+    return result

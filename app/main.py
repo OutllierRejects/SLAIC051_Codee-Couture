@@ -3,10 +3,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 
+from app.routers.shopping import router as shopping_router
+
 # Load environment variables
 load_dotenv()
-
-from app.routers.shopping import router as shopping_router
 
 def create_app() -> FastAPI:
     app = FastAPI(
@@ -19,9 +19,8 @@ def create_app() -> FastAPI:
     origins = [
         "http://localhost:3000",
         "http://localhost:5173",
-        "http://127.0.0.1:5173",
         "http://127.0.0.1:3000",
-        # add frontend domains here
+        "http://127.0.0.1:5173",
     ]
     app.add_middleware(
         CORSMiddleware,
@@ -31,7 +30,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
-    # Include routes
+    # Include shopping routes
     app.include_router(shopping_router)
 
     @app.get("/")

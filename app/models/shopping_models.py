@@ -1,11 +1,11 @@
 from pydantic import BaseModel
-from typing import List, Optional
+from typing import List, Dict, Any
 
-class ItemInput(BaseModel):
-    name: str
-    quantity: Optional[int] = 1
-    unit: Optional[str] = "pcs"
+class TextRequest(BaseModel):
+    text: str
 
-class UserInput(BaseModel):
-    text: Optional[str] = None
-    items: Optional[List[ItemInput]] = None
+class PlanRequest(BaseModel):
+    plan: List[Dict[str, Any]]
+
+class ImageRequest(BaseModel):
+    file_path: str
