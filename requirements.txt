@@ -23,6 +23,7 @@ tenacity
 # ===============================
 fastapi
 python-multipart
+uvicorn[standard]
 
 # ===============================
 # Environment Management
