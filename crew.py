@@ -29,8 +29,7 @@ from crewai_tools import (
     FirecrawlScrapeWebsiteTool,
     DirectoryReadTool,
     FileWriterTool,
-    FileReadTool,
-    SerperDevTool
+    FileReadTool
 )
 from langchain_openai import ChatOpenAI
 import json
@@ -118,7 +117,6 @@ def build_vector_store(api_key: Optional[str]=None):
 DirectoryTool = DirectoryReadTool()
 FileWriter = FileWriterTool()
 FileReader = FileReadTool()
-SerperTool = SerperDevTool()
 
 VECTOR_STORE, EMBEDDINGS = build_vector_store()
 
@@ -182,8 +180,8 @@ CoordinatorAgent = Agent(
 DataAcquisitionAgent = Agent(
     role="Data Acquisition Agent",
     goal="Collect offers via API, Firecrawl search, and vector DB retrieval. Normalize outputs.",
-    backstory="You prioritize official APIs; where unavailable, use Firecrawl search and persist contexts in vector DB.",
-    tools=[FirecrawlTool, SerperTool, DirectoryTool, FileReader],
+    backstory="An expert in web scraping who can extract content from any website in a short amount of time.You prioritize official APIs; where unavailable, use Firecrawl search and persist contexts in vector DB.",
+    tools=[FirecrawlTool, DirectoryTool, FileReader],
     allow_delegation=False,
     llm=llm,
 )
@@ -238,7 +236,7 @@ ExecutionAgent = Agent(
 # -------------------------
 VENDOR_URLS = [
     "https://www.keellssuper.com/search?q={query}",
-    #"https://www.cargillsfoodcity.com/search?q={query}",
+    "https://www.cargillsfoodcity.com/search?q={query}",
     #"https://glomark.lk/search?q={query}"
     #"https://www.kapruka.com/shops/specialSearchResults.jsp?search={query}",
     #"https://www.lassana.com/search/{query}",
