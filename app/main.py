@@ -21,6 +21,7 @@ def create_app() -> FastAPI:
         "http://localhost:5173",
         "http://127.0.0.1:3000",
         "http://127.0.0.1:5173",
+        "https://slaic-code-couture-ai-services-production.up.railway.app/"
     ]
     app.add_middleware(
         CORSMiddleware,
@@ -37,6 +38,10 @@ def create_app() -> FastAPI:
     async def root():
         return {"message": "Smart Shopping Assistant API. See /docs for Swagger UI."}
 
+    @app.get("/chat/health")
+    async def health_check():
+        return {"status": "ok"}
+        
     return app
 
 app = create_app()
