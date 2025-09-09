@@ -21,7 +21,8 @@ def create_app() -> FastAPI:
         "http://localhost:5173",
         "http://127.0.0.1:3000",
         "http://127.0.0.1:5173",
-        "https://slaic-code-couture-ai-services-production.up.railway.app/"
+        "https://slaic-code-couture-ai-services-production.up.railway.app",
+        "https://slaic-code-couture-frontend.vercel.app"
     ]
     app.add_middleware(
         CORSMiddleware,
